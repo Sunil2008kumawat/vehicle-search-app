@@ -7,6 +7,7 @@ interface Props {
 
 const VehicleCard: React.FC<Props> = ({ vehicle }) => (
   <div
+  className="vehicleCard"
     style={{
       background: "#fff",
       borderRadius: "20px",

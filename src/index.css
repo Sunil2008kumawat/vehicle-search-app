@@ -1,3 +1,8 @@
+
+
+
+
+
 body {
   font-family: sans-serif;
   margin: 0;
@@ -7,4 +12,55 @@ body {
 
 input, button {
   font-size: 1rem;
+}
+html, body, #root, .App {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+@media (max-width: 768px) {
+  .vehicleGrid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 1rem !important;
+  }
+  /* .zipModal{
+    width: 230px !important;
+  } */
+ img {
+    max-width: 100%;
+    height: auto;
+  }
+   .vehicleCard {
+    min-width: auto !important;
+    max-width: 100% !important;
+  }
+   html, body, #root, .App {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+.main_div{
+      max-width: 330px !important;
+  }
+}
+
+.main_div{
+     max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem;
+      background: #faf9fa;
+      min-height: 100vh;
+}
+@media (max-width: 600px) {
+  .filter-container {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .filter-container label {
+    width: 100%;
+  }
+  .filter-container select {
+    width: 100%;
+    margin-left: 0 !important;
+  }
 }

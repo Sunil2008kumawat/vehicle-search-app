@@ -10,6 +10,7 @@ const Home: React.FC = () => {
   const [zipActive, setZipActive] = useState(false);
   const [forceOpen, setForceOpen] = useState(false);
 
+  
   // Filter states
   const [make, setMake] = useState('');
   const [color, setColor] = useState('');
@@ -64,14 +65,7 @@ const Home: React.FC = () => {
   const colors = getUnique(filteredVehicles, 'color');
 
   return (
-    <div className="max-w-4xl mx-auto"  style={{
-      maxWidth: 1200,
-      width: "100%",
-      margin: "0 auto",
-      padding: "1rem",
-      background: "#faf9fa",
-      minHeight: "100vh",
-    }}>
+    <div className="max-w-4xl mx-auto  main_div" >
       <ZipSearch onSearch={handleZipSearch} forceOpen={forceOpen} />
       {zipActive && (
         <button
@@ -93,6 +87,7 @@ const Home: React.FC = () => {
 
       {/* Filter and Sort UI */}
      <div
+     className="filter-container"
   style={{
     display: "flex",
     flexWrap: "wrap",
@@ -176,6 +171,7 @@ const Home: React.FC = () => {
 </div>
 
       <div
+      className="vehicleGrid"
   style={{
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",

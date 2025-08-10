@@ -14,6 +14,18 @@ const ZipSearch: React.FC<ZipSearchProps> = ({ onSearch, forceOpen }) => {
     if (forceOpen) setShowModal(true);
   }, [forceOpen]);
 
+  useEffect(() => {
+  if (showModal) {
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.width = "100%";
+  } else {
+    document.body.style.overflow = "";
+    document.body.style.position = "";
+    document.body.style.width = "";
+  }
+}, [showModal]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\d{5}$/.test(zip.trim())) {
@@ -63,6 +75,7 @@ const ZipSearch: React.FC<ZipSearchProps> = ({ onSearch, forceOpen }) => {
           }}
         >
           <div
+          className="zipModal"
             style={{
               backgroundColor: "#fff",
               padding: "2rem",
